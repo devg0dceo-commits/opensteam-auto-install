@@ -4,6 +4,8 @@
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+$currentVersion = "1.4.8"
+
 # Function to apply black theme to the console window
 function Apply-BlackTheme {
     try {
@@ -21,7 +23,7 @@ function Apply-BlackTheme {
 function Show-Banner {
     Apply-BlackTheme
     Write-Host " ===========================================================" -ForegroundColor Cyan
-    Write-Host "             DEVg0d OpenSteam-INSTALLER v1.4.8              " -ForegroundColor Cyan
+    Write-Host "             DEVg0d OpenSteam-INSTALLER v$currentVersion              " -ForegroundColor Cyan
     Write-Host " ===========================================================" -ForegroundColor Cyan
     Write-Host " Developed by: DEVg0d | Fully Automated Deployment" -ForegroundColor DarkGray
     Write-Host ""
@@ -202,7 +204,7 @@ if (Test-Path $pluginPath) {
 Write-Host ""
 
 # 5. Download and Install DLL Files
-$baseUrl = "https://github.com/devg0dceo-commits/opensteam-auto-install/releases/download/1.4.8"
+$baseUrl = "https://github.com/devg0dceo-commits/opensteam-auto-install/releases/download/$currentVersion"
 $dllFiles = @(
     "dwmapi.dll",
     "OpenSteamTool.dll",
@@ -252,8 +254,20 @@ if ($failed) {
     Write-Host "  Please check your internet connection or close locked files." -ForegroundColor Yellow
     Write-Host " ===========================================================" -ForegroundColor Red
 } else {
+
+    try {
+        $versionFilePath = Join-Path $steamPath "versions_opensteam.txt"
+
+        Set-Content -Path $versionFilePath -Value $currentVersion -Encoding UTF8 -Force
+        Write-Host " [*] Version log updated successfully: $currentVersion" -ForegroundColor DarkGray
+    }
+    catch {
+        Write-Host " [!] Warning: Could not overwrite version log file." -ForegroundColor Yellow
+    }
+    # =========================================================================
+
     Write-Host " ===========================================================" -ForegroundColor Green
-    Write-Host "  [SUCCESS] OpenSteam Auto-Installer (v1.4.8) Completed!" -ForegroundColor Green
+    Write-Host "  [SUCCESS] OpenSteam Auto-Installer (v$currentVersion) Completed!" -ForegroundColor Green
     Write-Host "  You can now start Steam and enjoy OpenSteam features." -ForegroundColor Green
     Write-Host " ===========================================================" -ForegroundColor Green
     
