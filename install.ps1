@@ -4,7 +4,7 @@
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
-$currentVersion = "1.4.8"
+$currentVersion = "1.4.8devg0d"
 
 # Function to apply black theme to the console window
 function Apply-BlackTheme {
