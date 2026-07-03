@@ -163,14 +163,13 @@ $steamPath = (Resolve-Path $steamPath).Path
 Write-Host " [OK] Steam path found: $steamPath" -ForegroundColor Green
 Write-Host ""
 
-# 4. Folder and File Management (LUA & stplug-in copy)
-Write-Host " [*] Managing Lua & Plugin directory structures..." -ForegroundColor Yellow
+# 4. Folder and File Management (Only Create LUA Directory)
+Write-Host " [*] Managing Lua directory structures..." -ForegroundColor Yellow
 
 $configPath = Join-Path $steamPath "config"
 $luaPath = Join-Path $configPath "lua"
-$pluginPath = Join-Path $configPath "stplug-in"
 
-# Check if config directory exists (it should, but safety first)
+# Check if config directory exists
 if (-not (Test-Path $configPath)) {
     New-Item -ItemType Directory -Force -Path $configPath | Out-Null
 }
@@ -182,23 +181,6 @@ if (-not (Test-Path $luaPath)) {
     Write-Host "    [OK] Lua folder created." -ForegroundColor Green
 } else {
     Write-Host " -> Lua folder already exists in config." -ForegroundColor Gray
-}
-
-# Check and Copy files from 'stplug-in' to 'config/lua' if directory exists
-if (Test-Path $pluginPath) {
-    Write-Host " -> Found 'stplug-in' directory: $pluginPath" -ForegroundColor Cyan
-    Write-Host "    Copying plugin contents to Lua directory..." -ForegroundColor DarkYellow
-    try {
-        # Copy-Item with recurse and force to overwrite existing files inside the destination
-        Copy-Item -Path "$pluginPath\*" -Destination $luaPath -Recurse -Force
-        Write-Host "    [OK] Successfully copied all files from stplug-in to config\lua" -ForegroundColor Green
-    }
-    catch {
-        Write-Host "    [X] Failed to copy files from stplug-in directory." -ForegroundColor Red
-        Write-Host "    Error details: $_" -ForegroundColor DarkRed
-    }
-} else {
-    Write-Host " -> 'stplug-in' directory was not found in: $pluginPath. Skipping copy process." -ForegroundColor Gray
 }
 
 Write-Host ""
